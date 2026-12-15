@@ -34,7 +34,12 @@ def populate_instructors():
                                   full_time=True,
                                   total_learners=2002)
     instructor_peter.save()
+    instructor_boobert = Instructor(first_name='Boobert', last_name='Wienersson', dob=date(1956, 10, 29),
+                                    full_time=True,
+                                    total_learners=1000000)
+    instructor_boobert.save()
     print("Instructors objects saved... ")
+
 
 
 def populate_learners():
@@ -59,6 +64,9 @@ def populate_learners():
                            occupation='developer',
                            social_link='https://www.linkedin.com/john/')
     learner_john.save()
+    learner_dick = Learner(first_name='Dick', last_name='Creem', dob=date(1971, 3, 15),
+                           occupation='developer',
+    learner_dick.save()
     print("Learners objects saved... ")
 
 
@@ -89,6 +97,9 @@ def populate_courses():
                            description="Learn core concepts of Python and obtain hands-on "
                                        "experience via a capstone project")
     course_python.save()
+    course_gropecunt = Course(name="Gropecunt 101, or How to Please a Lord",
+                              description="Transform yourself into a 19th century petry dish")
+    course_gropecunt.save()
     print("Course objects saved... ")
 
 def populate_course_instructor_relationships():
@@ -96,16 +107,18 @@ def populate_course_instructor_relationships():
     instructor_yan = Instructor.objects.get(first_name='Yan')
     instructor_joy = Instructor.objects.get(first_name='Joy')
     instructor_peter = Instructor.objects.get(first_name='Peter')
+    instructor_boobert = Instructor.objects.get(first_name='Boobert')
 
     # Get related courses
     course_cloud_app = Course.objects.get(name__contains='Cloud')
     course_python = Course.objects.get(name__contains='Python')
+    course_gropecunt = Course.objects.get(name__contains='Gropecunt')
 
     # Add instructors to courses
     course_cloud_app.instructors.add(instructor_yan)
     course_cloud_app.instructors.add(instructor_joy)
     course_python.instructors.add(instructor_peter)
-    
+    course_gropecunt.instructors.add(instructor_boobert)
     print("Course-instructor relationships saved... ")
 
 
